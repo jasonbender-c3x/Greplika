@@ -1,0 +1,9 @@
+[
+  { "slug": "proposal", "title": "Proposal", "file": "proposal.md", "summary": "Product, architecture, safety, and success criteria." },
+  { "slug": "features", "title": "Features", "file": "features.md", "summary": "Foundation, workspace, intelligence, governance, and deployment." },
+  { "slug": "marketing", "title": "Marketing strategy", "file": "marketing.md", "summary": "Positioning, audiences, distribution, and trust." },
+  { "slug": "self-hosting", "title": "Self-hosting", "file": "self-hosting.md", "summary": "Local, private-server, team, and hosted modes." },
+  { "slug": "byok", "title": "BYOK", "file": "byok.md", "summary": "Credential ownership, scopes, rotation, and consent." },
+  { "slug": "open-source-inspiration", "title": "Open-source inspiration", "file": "open-source-inspiration.md", "summary": "Projects and patterns worth studying." },
+  { "slug": "roadmap", "title": "Roadmap", "file": "roadmap.md", "summary": "Phased implementation checklist." }
+]

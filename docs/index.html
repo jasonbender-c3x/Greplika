@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Greplika documentation</title>
+  <style>
+    :root { color-scheme: dark; font-family: Inter, system-ui, sans-serif; background: #10131a; color: #e8edf5; }
+    body { margin: 0; } a { color: #a9e6c1; } .shell { display: grid; grid-template-columns: 280px 1fr; min-height: 100vh; }
+    aside { padding: 28px 20px; border-right: 1px solid #293241; background: #151a24; } main { max-width: 900px; padding: 44px clamp(24px, 6vw, 90px); }
+    h1 { margin-top: 0; font-size: 2.4rem; } h2 { margin-top: 2.4rem; border-bottom: 1px solid #293241; padding-bottom: .35rem; }
+    nav a { display: block; padding: 10px 12px; margin: 4px 0; border-radius: 8px; text-decoration: none; } nav a:hover, nav a.active { background: #254334; }
+    .eyebrow { color: #a9e6c1; text-transform: uppercase; letter-spacing: .12em; font-size: .75rem; } .summary { color: #aab6c7; line-height: 1.5; }
+    pre { overflow: auto; padding: 16px; border-radius: 8px; background: #0a0d12; } code { font-family: ui-monospace, monospace; } :not(pre) > code { background: #202735; padding: 2px 5px; border-radius: 4px; }
+    li { margin: .45rem 0; line-height: 1.55; } p { line-height: 1.7; } .source { color: #aab6c7; font-size: .9rem; }
+    @media (max-width: 720px) { .shell { grid-template-columns: 1fr; } aside { border-right: 0; border-bottom: 1px solid #293241; } }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <aside>
+      <div class="eyebrow">Greplika</div>
+      <h2>Documentation</h2>
+      <p class="summary">An open, local-first orchestration and control plane for AI-assisted work.</p>
+      <nav id="nav" aria-label="Documentation"></nav>
+    </aside>
+    <main>
+      <div class="eyebrow">Documentation portal</div>
+      <article id="content"><p>Loading documentation…</p></article>
+    </main>
+  </div>
+  <script>
+    const nav = document.querySelector("#nav");
+    const content = document.querySelector("#content");
+    const escapeHtml = value => value.replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
+    const inline = value => escapeHtml(value)
+      .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>')
+      .replace(/`([^`]+)`/g, "<code>$1</code>")
+      .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+    function renderMarkdown(markdown) {
+      const lines = markdown.replace(/\r/g, "").split("\n"), out = [];
+      let inCode = false, code = [], list = false;
+      const closeList = () => { if (list) { out.push("</ul>"); list = false; } };
+      for (const line of lines) {
+        if (line.startsWith("```")) { if (inCode) { out.push("<pre><code>" + escapeHtml(code.join("\n")) + "</code></pre>"); code = []; } inCode = !inCode; continue; }
+        if (inCode) { code.push(line); continue; }
+        if (!line.trim()) { closeList(); continue; }
+        const heading = line.match(/^(#{1,6})\s+(.+)$/);
+        if (heading) { closeList(); out.push(`<h${heading[1].length}>${inline(heading[2])}</h${heading[1].length}>`); continue; }
+        const item = line.match(/^\s*[-*]\s+(?:\[[ x]\]\s+)?(.+)$/);
+        if (item) { if (!list) { out.push("<ul>"); list = true; } out.push(`<li>${inline(item[1])}</li>`); continue; }
+        closeList();
+        out.push(`<p>${inline(line)}</p>`);
+      }
+      closeList(); if (inCode) out.push("<pre><code>" + escapeHtml(code.join("\n")) + "</code></pre>");
+      return out.join("\n");
+    }
+    async function start() {
+      const docs = await fetch("docs.json").then(response => response.json());
+      nav.innerHTML = docs.map(doc => `<a href="#${doc.slug}" data-slug="${doc.slug}">${doc.title}</a>`).join("");
+      async function load() {
+        const slug = location.hash.slice(1) || docs[0].slug;
+        const doc = docs.find(item => item.slug === slug) || docs[0];
+        document.querySelectorAll("nav a").forEach(link => link.classList.toggle("active", link.dataset.slug === doc.slug));
+        const markdown = await fetch(doc.file).then(response => response.text());
+        content.innerHTML = renderMarkdown(markdown) + `<p class="source"><a href="${doc.file}">View source Markdown</a></p>`;
+        document.title = `${doc.title} · Greplika`;
+      }
+      window.addEventListener("hashchange", load); await load();
+    }
+    start().catch(error => { content.innerHTML = `<p>Unable to load documentation: ${escapeHtml(String(error))}</p>`; });
+  </script>
+</body>
+</html>
