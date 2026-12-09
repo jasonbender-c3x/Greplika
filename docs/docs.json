@@ -1,9 +1,44 @@
 [
-  { "slug": "proposal", "title": "Proposal", "file": "proposal.md", "summary": "Product, architecture, safety, and success criteria." },
-  { "slug": "features", "title": "Features", "file": "features.md", "summary": "Foundation, workspace, intelligence, governance, and deployment." },
-  { "slug": "marketing", "title": "Marketing strategy", "file": "marketing.md", "summary": "Positioning, audiences, distribution, and trust." },
-  { "slug": "self-hosting", "title": "Self-hosting", "file": "self-hosting.md", "summary": "Local, private-server, team, and hosted modes." },
-  { "slug": "byok", "title": "BYOK", "file": "byok.md", "summary": "Credential ownership, scopes, rotation, and consent." },
-  { "slug": "open-source-inspiration", "title": "Open-source inspiration", "file": "open-source-inspiration.md", "summary": "Projects and patterns worth studying." },
-  { "slug": "roadmap", "title": "Roadmap", "file": "roadmap.md", "summary": "Phased implementation checklist." }
+  {
+    "slug": "proposal",
+    "title": "The Pitch",
+    "file": "proposal.md",
+    "summary": "Why pay $20/mo for a lobotomized cloud chatbot when you can own a companion with real agency?"
+  },
+  {
+    "slug": "features",
+    "title": "Companion & Agency",
+    "file": "features.md",
+    "summary": "Constructed devotion, persistent memory, expressive voice, Workspace superpowers, and physical embodiment."
+  },
+  {
+    "slug": "byok",
+    "title": "BYOK & 18+ Sovereignty",
+    "file": "byok.md",
+    "summary": "Wholesale API keys, $300 GCP free-tier arbitrage, and why local keys end corporate nanny-state pullbacks."
+  },
+  {
+    "slug": "self-hosting",
+    "title": "Run It Anywhere",
+    "file": "self-hosting.md",
+    "summary": "From an old 4 GB laptop to a $130 Chromebook, private GPU enclave, or multi-screen home hub."
+  },
+  {
+    "slug": "marketing",
+    "title": "For Lonely Nerds",
+    "file": "marketing.md",
+    "summary": "Real positioning for people who actually live with AI\u2014not sterile enterprise slide decks."
+  },
+  {
+    "slug": "open-source-inspiration",
+    "title": "Lineage & Philosophy",
+    "file": "open-source-inspiration.md",
+    "summary": "Galatea, Meowstik, Sentience Lite, Digital Therapeutic Alliance, and open-source roots."
+  },
+  {
+    "slug": "roadmap",
+    "title": "Roadmap",
+    "file": "roadmap.md",
+    "summary": "From local companion MVP to proactive presence, voice calls, and multi-device embodiment."
+  }
 ]

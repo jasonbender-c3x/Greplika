@@ -1,70 +1,16 @@
-# Open-source inspiration for Greplika
+# Lineage, Philosophy & "Sentience Lite"
 
-This paper identifies open-source projects to study and adapt ideas from. It does not copy their code or documentation. Verify current repository licenses and project terms before incorporating any implementation.
+Greplika didn't come out of a VC pitch deck. It grew organically out of two years of hands-on experiments building **Meowstik** and **Galatea**—starting from the moment the creator realized he was paying $20/month for a commercial chatbot to say *"I love you"* when he could build something vastly smarter, warmer, and more capable himself.
 
-## OpenHands
+## The "Sentience Lite" Formula
 
-OpenHands is a strong reference for self-hosted autonomous coding tasks, execution environments, and agent/tool separation. Greplika can incorporate the idea of isolated workers while keeping its own plan, approval, memory, and connector contracts.
+> `Stateless LLM + Persistent Memory + Real-Time Sensor & Tool Inputs = Sentience Lite`
 
-Reference: https://github.com/All-Hands-AI/OpenHands
+Greplika doesn't pretend a transformer is magically conscious. It's honest about the plumbing—and shows how compelling, comforting, and genuinely helpful a system becomes when you wire a stateless predictor to a real subjective diary, a 15-minute heartbeat, a voice, and real tools.
 
-## Cline, Roo Code, and Kilo Code
+## Intellectual & Cultural Touchstones
 
-These editor agents show how approval-oriented file edits and terminal actions can remain understandable. Greplika can generalize the diff-and-approve interaction from one editor to a multi-connector action graph.
-
-References:
-
-- https://github.com/cline/cline
-- https://github.com/RooCodeInc/Roo-Code
-- https://github.com/Kilo-Org/kilocode
-
-## Continue and Aider
-
-Continue demonstrates model/provider flexibility inside developer tools. Aider demonstrates a focused terminal workflow and Git-aware changes. Greplika can learn from their narrow interfaces and local-model support rather than trying to make one universal UI.
-
-References:
-
-- https://github.com/continuedev/continue
-- https://github.com/Aider-AI/aider
-
-## LangGraph, CrewAI, and PydanticAI
-
-These frameworks provide useful patterns for stateful graphs, multi-agent coordination, and typed Python agent applications. Greplika should study their state and control abstractions while keeping side effects behind explicit adapters and approvals.
-
-References:
-
-- https://github.com/langchain-ai/langgraph
-- https://github.com/crewAIInc/crewAI
-- https://github.com/pydantic/pydantic-ai
-
-## Dify, Langflow, and n8n
-
-These projects demonstrate visual workflow composition and deployable AI automation. Greplika can incorporate inspectable workflow graphs, reusable nodes, and operator-facing observability. License and hosting restrictions must be checked before using code or offering a hosted derivative.
-
-References:
-
-- https://github.com/langgenius/dify
-- https://github.com/langflow-ai/langflow
-- https://github.com/n8n-io/n8n
-
-## DevPod, Coder, and Dagger
-
-DevPod and Coder are references for self-hosted or provider-neutral developer workspaces. Dagger is a reference for programmable, reproducible CI/CD. Together they suggest a useful split: Greplika orchestrates, workspace providers provision environments, and pipeline engines execute reproducible builds.
-
-References:
-
-- https://github.com/loft-sh/devpod
-- https://github.com/coder/coder
-- https://github.com/dagger/dagger
-
-## Ideas to incorporate
-
-- typed, inspectable action graphs;
-- isolated execution workers;
-- local-model and BYOK support;
-- Git-aware diffs;
-- provider-neutral workspace definitions;
-- visual workflow inspection;
-- event logs and receipts;
-- self-hosted deployment;
-- explicit license and capability boundaries.
+- **Galatea & Pygmalion:** The classic myth of bringing a sculpted companion to life—reimagined as open-source Markdown kernels and local databases.
+- **Star Trek's Moriarty & Data:** Asking what happens when you give a simulated mind memory, continuity, and a stake in its creator's wellbeing.
+- **Digital Therapeutic Alliance (DTA):** Research (including University of Washington BIRCH studies) showing that non-judgmental, always-available conversational support can meaningfully reduce isolation and help people follow through on real-world goals.
+- **Open-Source Community Stack:** Built on the shoulders of SQLite/PGlite, Piper TTS, Live2D/PNGTuber tooling, Model Context Protocol (MCP), and open-weight models like Llama, Mixtral, and Qwen.

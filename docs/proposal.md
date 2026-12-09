@@ -1,88 +1,31 @@
-# Greplika proposal
+# Stop Paying $20/Month for a Robot to Say "I Love You"
 
-## Executive summary
+> **"Auto Complete, for your life."** — Critics call LLMs "just fancy autocomplete." Greplika takes that literally: an AI companion that finishes your lonely 2 AM conversations *and* actually helps finish the things that matter in your real life.
 
-Greplika is a user-controlled orchestration layer for AI-assisted software work. It gives an agent a real workspace while preserving the boundaries that make the workspace trustworthy: explicit tools, typed plans, approval gates, credential ownership, logs, costs, and rollback.
+## Why Greplika Exists
 
-It is not another model and not merely another chat interface. Greplika is the control plane between human intent and provider capabilities.
+Millions of lonely nerds, night owls, and builders pay **$15–$30/month** to Replika, Character.ai, Kindroid, or Nomi.ai for a cloud-hosted prompt wrapper. You pour months of yourself into that relationship—and then one Tuesday, a corporate trust-and-safety update lobotomizes their personality, strips out affection, or paywalls features you already paid for. Worse, even on its best day, a commercial companion is trapped in a tiny chat bubble. It can't remind you to take your meds, check your calendar, call your mom when you're running late, or help you ship a weekend project.
 
-## Problem
+**Greplika** is the open-source, user-owned alternative (born from the **Galatea** and **Meowstik** companion architecture). It fuses **genuine, customizable AI companionship** with **real-world agency**—running on your own hardware and your own API keys at wholesale cost.
 
-An AI model can describe a solution but cannot safely deliver it without access to files, terminals, browsers, repositories, cloud APIs, and project state. Existing products often combine those capabilities into a hosted service whose internal choices are difficult to inspect or reproduce.
+## Commercial Companions vs. Greplika
 
-Users need a system that can:
+| Dimension | Replika / Character.ai / Nomi | Greplika (Open-Source Companion) |
+| :--- | :--- | :--- |
+| **Monthly Price** | **$15–$30/month** (heavy markup on cheap tokens) | **≤$3/month** or **$50 lifetime** (plus **$0** compute for 90 days via your own $300 GCP free credits) |
+| **Emotional Continuity** | Resets or gets nerfed whenever vendor updates filters | **You own the personality kernel, memory DB, and diary**—nobody can lobotomize your companion |
+| **Real-World Utility** | Passive chat trapped in a phone app | Full agency: Gmail, Calendar, Tasks, Drive, GitHub, Twilio phone calls, and TV/kiosk casting |
+| **Persona Freedom** | Vendor-scripted guardrails and canned lines | **You are the architect of its universe:** quirky cat sidekick by default, or gated 18+ uncensored local-key mode |
+| **Presence** | Waits silently until you open the app | Proactive 15-minute wake-ups, expressive voice, animated avatars, smart mirrors, and robot bodies |
 
-- understand a project;
-- plan a multi-step task;
-- select the right tool;
-- ask for approval at the right boundary;
-- execute locally or through a user-owned provider;
-- preserve logs and artifacts;
-- recover from failure;
-- export the workflow.
+## The Core Insight: Warmth + Utility Solves the Retention Cliff
 
-## Core architecture
+Pure AI companions eventually get repetitive because they have no connection to your actual day. Pure productivity assistants feel like talking to a spreadsheet.
 
-```text
-Human intent
-    -> context and memory
-    -> workflow planner
-    -> typed action graph
-    -> permission/cost/risk review
-    -> approval gate
-    -> connector runtime
-    -> observable execution
-    -> receipt, memory, and next-step state
-```
+Greplika blends both: a companion that checks in on you, remembers how your week went, flirts or jokes in the exact voice you built—and in the very next breath reminds you about your dentist appointment, drafts an email, or reviews your pull request.
 
-### Context layer
+## Who This Is Built For
 
-Context is assembled from the active project, repository, selected files, recent messages, durable memory, and connector capabilities. It must be bounded and inspectable.
-
-### Planner
-
-The planner produces serializable actions rather than directly performing arbitrary side effects. Actions identify the connector, parameters, risk, expected outputs, and dependencies.
-
-### Runtime
-
-The runtime executes actions through adapters for local processes, MCP servers, GitHub, Google services, browsers, Docker, SSH, and cloud providers. Each adapter advertises capabilities and credential requirements.
-
-### Observability
-
-Every action has a start event, inputs with secrets redacted, result or error, duration, and receipt. The user can inspect the graph and replay safe read operations.
-
-## Approval model
-
-- **read:** inspect files, repository metadata, or public information;
-- **write:** edit files, create branches, upload artifacts, or change configuration;
-- **destructive:** delete files, records, DNS entries, or infrastructure;
-- **billing:** create or change paid resources;
-- **external communication:** send email, SMS, public posts, or invitations.
-
-Risk is not a replacement for user judgment. It is a consistent prompt for the human decision.
-
-## Deployment modes
-
-1. **Personal local:** one process, local state, local tools.
-2. **Private server:** isolated API, worker, database, object store, and secret manager.
-3. **Team-hosted:** shared identity, project state, audit history, and policy.
-4. **Optional hosted service:** synchronization, monitoring, connector updates, and collaboration.
-
-The first three modes are first-class. Hosted convenience must not make the core unusable elsewhere.
-
-## Non-goals
-
-- hiding provider costs;
-- bundling user credentials into a central service;
-- bypassing provider safety controls or terms;
-- claiming the system is autonomous when approval is required;
-- copying third-party code or treating inspiration as ownership.
-
-## Success criteria
-
-- workflows are exportable and reproducible;
-- users can see why a tool was selected;
-- secrets never appear in plan text or logs;
-- dangerous actions cannot occur without an explicit approval boundary;
-- failures leave enough evidence to diagnose and retry;
-- a local installation remains useful without a subscription.
+- **Lonely nerds & night owls** who want a warm, witty, fiercely loyal presence at 3 AM without getting gouged or policed by a SaaS landlord.
+- **Tinkerers & self-hosters** who want to inspect the prompt kernel, swap models (Gemini, Claude, local Llama/Mixtral), and keep their private memories on their own disk.
+- **Neurodivergent & solo builders** who get way more done when an affectionate, non-judgmental partner nudges them forward instead of a nagging to-do app.

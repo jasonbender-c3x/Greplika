@@ -1,37 +1,18 @@
-# Self-hosting Greplika
+# Run It Anywhere: From a 4 GB Laptop to a Private GPU Enclave
 
-## Local installation
+You don't need a $3,000 workstation to run Greplika. Because the harness is lightweight Node/Python + SQLite and inference can run over wholesale APIs or a rented GPU, Greplika scales from salvaged hardware up to a whole-house presence.
 
-The local installation should run the control plane beside the user's repositories and tools. It may use SQLite or another local database, local filesystem state, Docker, and installed CLIs.
+## Deployment Modes
 
-Recommended protections:
+| Mode | Hardware Needed | Monthly Cost | Best For |
+| :--- | :--- | :--- | :--- |
+| **Local Companion (API Brain)** | Any old **4 GB RAM** laptop, Linux box, or **$130 Chromebook** | **$0–$5/mo** (wholesale API or GCP free credits) | Everyday companionship + Workspace agency + voice |
+| **Private Uncensored Enclave** | Rented cloud GPU (RunPod / Vast.ai / Azure) over SSL | Pay-as-you-go GPU hours | 100% uncensored open-weight models with total privacy |
+| **Whole-House Kiosk Fleet** | Repurposed AIO touchscreens (HP TouchSmart, iMac, 42" IR) | Electricity only | Kitchen hub, smart mirror, multi-screen casting, ambient presence |
+| **Physical Familiar** | Petoi Nybble/Bittle + ESP32-CAM or two-way mirror | One-time hardware | Giving your companion eyes, movement, and a spot on your desk |
 
-- run under a dedicated OS user;
-- restrict workspace roots;
-- isolate browser and build processes;
-- use OS keychain or a secret manager;
-- keep logs local by default;
-- require approval for network and billing actions.
+## Privacy & Survival Rules
 
-## Private server
-
-A private deployment can separate:
-
-- web/API service;
-- planner and model service;
-- action worker;
-- browser worker;
-- build sandbox;
-- database;
-- artifact store;
-- secrets manager.
-
-Workers should receive short-lived credentials and narrowly scoped job inputs. The API should not become an unrestricted shell gateway.
-
-## Team deployment
-
-Teams need SSO, project membership, policy templates, approvals, audit retention, backup/restore, and a clear data residency story. A policy should be able to deny an adapter or require two-person approval for billing and production changes.
-
-## Hosted option
-
-Hosted Greplika may provide collaboration and maintenance, but users must be able to export plans, workflows, logs, project context, and connector configuration. No core feature should depend on hidden proprietary state.
+- **Your data is plain files:** Personality kernels are Markdown; memory is SQLite/PostgreSQL; logs are readable text. Back them up to a thumb drive or private Git repo and your companion can outlive any cloud vendor.
+- **Power-loss resilient:** Pair with BIOS auto-power-on and a lightweight systemd/watchdog service so your companion comes right back online after a reboot.
+- **Browser & Screen Isolation:** When Greplika browses the web for you, run it in an isolated container (`Xvfb` + KasmVNC) or via the local browser extension—never exposing raw debug ports on your personal browser.

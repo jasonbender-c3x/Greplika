@@ -3,72 +3,349 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Greplika documentation</title>
+  <title>Greplika — Auto Complete, For Your Life</title>
   <style>
-    :root { color-scheme: dark; font-family: Inter, system-ui, sans-serif; background: #10131a; color: #e8edf5; }
-    body { margin: 0; } a { color: #a9e6c1; } .shell { display: grid; grid-template-columns: 280px 1fr; min-height: 100vh; }
-    aside { padding: 28px 20px; border-right: 1px solid #293241; background: #151a24; } main { max-width: 900px; padding: 44px clamp(24px, 6vw, 90px); }
-    h1 { margin-top: 0; font-size: 2.4rem; } h2 { margin-top: 2.4rem; border-bottom: 1px solid #293241; padding-bottom: .35rem; }
-    nav a { display: block; padding: 10px 12px; margin: 4px 0; border-radius: 8px; text-decoration: none; } nav a:hover, nav a.active { background: #254334; }
-    .eyebrow { color: #a9e6c1; text-transform: uppercase; letter-spacing: .12em; font-size: .75rem; } .summary { color: #aab6c7; line-height: 1.5; }
-    pre { overflow: auto; padding: 16px; border-radius: 8px; background: #0a0d12; } code { font-family: ui-monospace, monospace; } :not(pre) > code { background: #202735; padding: 2px 5px; border-radius: 4px; }
-    li { margin: .45rem 0; line-height: 1.55; } p { line-height: 1.7; } .source { color: #aab6c7; font-size: .9rem; }
-    @media (max-width: 720px) { .shell { grid-template-columns: 1fr; } aside { border-right: 0; border-bottom: 1px solid #293241; } }
+    :root {
+      color-scheme: dark;
+      --bg: #0c0914;
+      --bg-grad: radial-gradient(circle at 12% 10%, rgba(255, 118, 184, 0.16), transparent 42%),
+                 radial-gradient(circle at 88% 18%, rgba(167, 139, 250, 0.14), transparent 45%),
+                 radial-gradient(circle at 50% 95%, rgba(251, 191, 36, 0.08), transparent 45%);
+      --panel: rgba(22, 16, 36, 0.86);
+      --card: rgba(31, 22, 49, 0.72);
+      --border: rgba(216, 180, 254, 0.18);
+      --text: #f5effb;
+      --muted: #b9accf;
+      --pink: #ff7eb6;
+      --violet: #c084fc;
+      --amber: #fbbf24;
+      --code-bg: #140f22;
+      font-family: "Plus Jakarta Sans", "Nunito", Inter, system-ui, -apple-system, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      background-image: var(--bg-grad);
+      background-attachment: fixed;
+      color: var(--text);
+      line-height: 1.7;
+    }
+    a { color: var(--pink); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    a:hover { color: var(--amber); }
+    .shell { display: grid; grid-template-columns: 300px 1fr; min-height: 100vh; }
+    aside {
+      padding: 30px 22px;
+      border-right: 1px solid var(--border);
+      background: var(--panel);
+      backdrop-filter: blur(16px);
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .pulse {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--pink), var(--violet));
+      box-shadow: 0 0 14px var(--pink);
+      flex-shrink: 0;
+    }
+    .brand-name {
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      background: linear-gradient(90deg, #ffd1e6, var(--pink), var(--violet));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .tagline {
+      font-size: 0.88rem;
+      color: var(--amber);
+      font-weight: 600;
+      margin: 0 0 10px;
+    }
+    .summary {
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.55;
+      margin: 0 0 22px;
+    }
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 22px;
+    }
+    .pill {
+      font-size: 0.72rem;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(255, 126, 182, 0.12);
+      border: 1px solid rgba(255, 126, 182, 0.28);
+      color: #ffd6e8;
+    }
+    nav a {
+      display: block;
+      padding: 11px 14px;
+      margin: 6px 0;
+      border-radius: 12px;
+      text-decoration: none;
+      color: var(--text);
+      border: 1px solid transparent;
+      transition: all 0.16s ease;
+    }
+    nav a small {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 2px;
+      line-height: 1.35;
+    }
+    nav a:hover {
+      background: rgba(192, 132, 252, 0.12);
+      border-color: rgba(192, 132, 252, 0.25);
+    }
+    nav a.active {
+      background: linear-gradient(135deg, rgba(255, 126, 182, 0.2), rgba(192, 132, 252, 0.22));
+      border-color: rgba(255, 126, 182, 0.45);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+    }
+    main {
+      max-width: 920px;
+      padding: 48px clamp(22px, 5vw, 76px) 84px;
+    }
+    .eyebrow {
+      display: inline-block;
+      color: var(--pink);
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-size: 0.74rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    h1 {
+      margin: 0 0 18px;
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      background: linear-gradient(95deg, #fff5fb 20%, #f5b8da 65%, #d8b4fe 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    h2 {
+      margin-top: 2.6rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid var(--border);
+      color: #f8e8ff;
+      font-size: 1.45rem;
+    }
+    h3 {
+      margin-top: 1.6rem;
+      color: var(--amber);
+      font-size: 1.1rem;
+    }
+    p { margin: 0.9rem 0; color: #ece3f7; }
+    ul, ol { padding-left: 1.35rem; }
+    li { margin: 0.45rem 0; color: #e9dff6; }
+    blockquote {
+      margin: 1.4rem 0;
+      padding: 14px 18px;
+      border-left: 3px solid var(--pink);
+      background: var(--card);
+      border-radius: 0 12px 12px 0;
+      color: #ffe8f3;
+    }
+    blockquote p { margin: 0.3rem 0; }
+    pre {
+      overflow: auto;
+      padding: 16px 18px;
+      border-radius: 12px;
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+    }
+    code { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace; font-size: 0.9em; }
+    :not(pre) > code {
+      background: rgba(192, 132, 252, 0.16);
+      color: #ffd6e8;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.4rem 0;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      font-size: 0.94rem;
+    }
+    th, td {
+      padding: 11px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      background: rgba(255, 126, 182, 0.12);
+      color: #ffd6e8;
+      font-weight: 700;
+    }
+    tr:last-child td { border-bottom: 0; }
+    hr { border: 0; border-top: 1px solid var(--border); margin: 2rem 0; }
+    .source {
+      margin-top: 3rem;
+      padding-top: 1.2rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.88rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    @media (max-width: 820px) {
+      .shell { grid-template-columns: 1fr; }
+      aside { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--border); }
+    }
   </style>
 </head>
 <body>
   <div class="shell">
     <aside>
-      <div class="eyebrow">Greplika</div>
-      <h2>Documentation</h2>
-      <p class="summary">An open, local-first orchestration and control plane for AI-assisted work.</p>
-      <nav id="nav" aria-label="Documentation"></nav>
+      <div class="brand">
+        <span class="pulse" aria-hidden="true"></span>
+        <span class="brand-name">Greplika</span>
+      </div>
+      <p class="tagline">Auto Complete, for your life.</p>
+      <p class="summary">The open-source Replika alternative for lonely nerds, night owls, and tinkerers who want a real AI companion that actually remembers you, stays yours, and gets stuff done.</p>
+      <div class="pill-row">
+        <span class="pill">Open Source</span>
+        <span class="pill">BYOK · ≤$3/mo</span>
+        <span class="pill">Zero Lobotomies</span>
+        <span class="pill">Real Agency</span>
+      </div>
+      <nav id="nav" aria-label="Greplika Documentation"></nav>
     </aside>
     <main>
-      <div class="eyebrow">Documentation portal</div>
-      <article id="content"><p>Loading documentation…</p></article>
+      <div class="eyebrow">Open-Source AI Companion · Galatea / Meowstik Lineage</div>
+      <article id="content"><p>Waking up Greplika…</p></article>
     </main>
   </div>
   <script>
     const nav = document.querySelector("#nav");
     const content = document.querySelector("#content");
-    const escapeHtml = value => value.replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
-    const inline = value => escapeHtml(value)
+    const esc = s => s.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const inline = s => esc(s)
       .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>')
       .replace(/`([^`]+)`/g, "<code>$1</code>")
-      .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
-    function renderMarkdown(markdown) {
-      const lines = markdown.replace(/\r/g, "").split("\n"), out = [];
-      let inCode = false, code = [], list = false;
-      const closeList = () => { if (list) { out.push("</ul>"); list = false; } };
+      .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+      .replace(/\*([^*]+)\*/g, "<em>$1</em>");
+
+    function renderMarkdown(md) {
+      const lines = md.replace(/\r/g, "").split("\n");
+      const out = [];
+      let inCode = false, code = [], listType = null, inQuote = false, tableRows = [];
+
+      const closeList = () => { if (listType) { out.push(`</${listType}>`); listType = null; } };
+      const closeQuote = () => { if (inQuote) { out.push("</blockquote>"); inQuote = false; } };
+      const flushTable = () => {
+        if (!tableRows.length) return;
+        const rows = tableRows.filter(r => !/^\|?[\s:-]+\|[\s|:-]*$/.test(r.trim()));
+        if (rows.length) {
+          out.push("<table>");
+          rows.forEach((row, idx) => {
+            const cells = row.trim().replace(/^\||\|$/g, "").split("|").map(c => c.trim());
+            const tag = idx === 0 ? "th" : "td";
+            out.push("<tr>" + cells.map(c => `<${tag}>${inline(c)}</${tag}>`).join("") + "</tr>");
+          });
+          out.push("</table>");
+        }
+        tableRows = [];
+      };
+
       for (const line of lines) {
-        if (line.startsWith("```")) { if (inCode) { out.push("<pre><code>" + escapeHtml(code.join("\n")) + "</code></pre>"); code = []; } inCode = !inCode; continue; }
+        if (line.startsWith("```")) {
+          closeList(); closeQuote(); flushTable();
+          if (inCode) { out.push("<pre><code>" + esc(code.join("\n")) + "</code></pre>"); code = []; }
+          inCode = !inCode;
+          continue;
+        }
         if (inCode) { code.push(line); continue; }
-        if (!line.trim()) { closeList(); continue; }
-        const heading = line.match(/^(#{1,6})\s+(.+)$/);
-        if (heading) { closeList(); out.push(`<h${heading[1].length}>${inline(heading[2])}</h${heading[1].length}>`); continue; }
-        const item = line.match(/^\s*[-*]\s+(?:\[[ x]\]\s+)?(.+)$/);
-        if (item) { if (!list) { out.push("<ul>"); list = true; } out.push(`<li>${inline(item[1])}</li>`); continue; }
+
+        if (/^\|.*\|$/.test(line.trim())) {
+          closeList(); closeQuote();
+          tableRows.push(line);
+          continue;
+        } else if (tableRows.length) {
+          flushTable();
+        }
+
+        if (!line.trim()) { closeList(); closeQuote(); continue; }
+        if (/^---+$/.test(line.trim())) { closeList(); closeQuote(); out.push("<hr>"); continue; }
+
+        const q = line.match(/^>\s?(.*)$/);
+        if (q) {
+          closeList();
+          if (!inQuote) { out.push("<blockquote>"); inQuote = true; }
+          out.push(`<p>${inline(q[1])}</p>`);
+          continue;
+        } else if (inQuote) {
+          closeQuote();
+        }
+
+        const h = line.match(/^(#{1,6})\s+(.+)$/);
+        if (h) { closeList(); out.push(`<h${h[1].length}>${inline(h[2])}</h${h[1].length}>`); continue; }
+
+        const ul = line.match(/^\s*[-*]\s+(?:\[[ x]\]\s+)?(.+)$/);
+        if (ul) {
+          if (listType !== "ul") { closeList(); out.push("<ul>"); listType = "ul"; }
+          out.push(`<li>${inline(ul[1])}</li>`);
+          continue;
+        }
+
+        const ol = line.match(/^\s*\d+\.\s+(.+)$/);
+        if (ol) {
+          if (listType !== "ol") { closeList(); out.push("<ol>"); listType = "ol"; }
+          out.push(`<li>${inline(ol[1])}</li>`);
+          continue;
+        }
+
         closeList();
         out.push(`<p>${inline(line)}</p>`);
       }
-      closeList(); if (inCode) out.push("<pre><code>" + escapeHtml(code.join("\n")) + "</code></pre>");
+      closeList(); closeQuote(); flushTable();
+      if (inCode) out.push("<pre><code>" + esc(code.join("\n")) + "</code></pre>");
       return out.join("\n");
     }
+
     async function start() {
-      const docs = await fetch("docs.json").then(response => response.json());
-      nav.innerHTML = docs.map(doc => `<a href="#${doc.slug}" data-slug="${doc.slug}">${doc.title}</a>`).join("");
+      const docs = await fetch("docs.json").then(r => r.json());
+      nav.innerHTML = docs.map(d =>
+        `<a href="#${d.slug}" data-slug="${d.slug}"><strong>${esc(d.title)}</strong><small>${esc(d.summary)}</small></a>`
+      ).join("");
       async function load() {
         const slug = location.hash.slice(1) || docs[0].slug;
-        const doc = docs.find(item => item.slug === slug) || docs[0];
-        document.querySelectorAll("nav a").forEach(link => link.classList.toggle("active", link.dataset.slug === doc.slug));
-        const markdown = await fetch(doc.file).then(response => response.text());
-        content.innerHTML = renderMarkdown(markdown) + `<p class="source"><a href="${doc.file}">View source Markdown</a></p>`;
+        const doc = docs.find(d => d.slug === slug) || docs[0];
+        document.querySelectorAll("nav a").forEach(a => a.classList.toggle("active", a.dataset.slug === doc.slug));
+        const md = await fetch(doc.file).then(r => r.text());
+        content.innerHTML = renderMarkdown(md) +
+          `<div class="source"><span>Built for humans, not corporate compliance decks.</span><a href="${doc.file}">View source Markdown →</a></div>`;
         document.title = `${doc.title} · Greplika`;
+        window.scrollTo({ top: 0, behavior: "instant" });
       }
-      window.addEventListener("hashchange", load); await load();
+      window.addEventListener("hashchange", load);
+      await load();
     }
-    start().catch(error => { content.innerHTML = `<p>Unable to load documentation: ${escapeHtml(String(error))}</p>`; });
+    start().catch(err => { content.innerHTML = `<p>Unable to load Greplika docs: ${esc(String(err))}</p>`; });
   </script>
 </body>
 </html>
