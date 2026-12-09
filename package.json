@@ -1,0 +1,21 @@
+{
+  "name": "@greplika/control-plane",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Open-source, local-first orchestration and control plane for AI-assisted work.",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx src/index.ts",
+    "build": "tsc",
+    "test": "tsx --test tests/**/*.test.ts",
+    "lint": "tsc --noEmit"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0"
+  }
+}
