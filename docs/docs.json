@@ -13,9 +13,9 @@
   },
   {
     "slug": "byok",
-    "title": "BYOK & Enclaves",
+    "title": "BYOK & Account Shield",
     "file": "byok.md",
-    "summary": "Wholesale keys, Private vs. Secure Enclave split-routing, prefix caching, and our plainspoken founder stance."
+    "summary": "Google Account Shield split-routing, Private/Secure Enclaves, 2-year local Jetson ownership, and founder stance."
   },
   {
     "slug": "self-hosting",
