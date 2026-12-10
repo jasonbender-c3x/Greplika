@@ -13,9 +13,9 @@
   },
   {
     "slug": "byok",
-    "title": "BYOK & Account Shield",
+    "title": "BYOK & Zero-Liability",
     "file": "byok.md",
-    "summary": "Google Account Shield split-routing, Private/Secure Enclaves, 2-year local Jetson ownership, and founder stance."
+    "summary": "Comma AI / Copilot SDK setup model, Gemini.md + browser extension tier, third-party BYO-enclave keys, and 2-year Jetson ownership."
   },
   {
     "slug": "self-hosting",

@@ -2,15 +2,15 @@
 
 > **Auto Complete, for your life.** — The open-source, user-owned Replika alternative for lonely nerds, night owls, and tinkerers.
 
-Stop paying **$15–$30/month** for a cloud chatbot that can get lobotomized by a corporate policy update and can't even set a calendar reminder. **Greplika** (born from the **Galatea** and **Meowstik** companion architecture) combines **warm, customizable AI companionship** with **real-world agency**—running on your own hardware and wholesale BYOK keys, with an optional **Private / Secure Enclave** for zero-gatekeeper uncensored inference.
+Stop paying **$15–$30/month forever** for a cloud chatbot that can get lobotomized by a corporate policy update and can't even set a calendar reminder. **Greplika** (born from the **Galatea** and **Meowstik** companion architecture) follows the **Comma AI model**: 100% open source on GitHub, zero hosted inference middleman, and full user ownership.
 
 ## What Makes Greplika Different
 
-- **Programmable Soul:** Editable Markdown personality kernels (`human_core_support.md`), quirky default cat persona, protective "Digital Doberman" mode, and gated 18+ uncensored mode.
-- **Private & Secure Enclave Split-Routing:** Routine daily turns run on your own free/wholesale API tier; uncensored turns route over SSL to multi-provider, prefix-cached, zero-log GPUs (**Private Enclave**) or hardware-attested TEEs (**Secure Enclave**)—keeping all-in monthly cost under Replika's $20/month.
-- **Real Memory:** Local SQLite/PostgreSQL memory + subjective diary (`write_diary`) + proactive 15-minute check-ins so your companion actually remembers you.
-- **Real Agency:** Manages Gmail, Calendar, Tasks, Drive, GitHub, Twilio phone calls, and multi-screen home-hub casting.
-- **Plainspoken Sovereignty:** Open-source client on your disk, zero corporate lecturing for consenting adults having common-sense fun, and zero tolerance for reckless behavior that brings real heat down on private conversations.
+- **Comma AI + Copilot SDK Setup:** Free forever to DIY on GitHub (with `git reset` as factory firmware rollback), or grab the **~$40 one-time Copilot SDK setup & self-healing kit**—roughly two months of Replika—to automate setup, repairs, and custom companion evolution.
+- **`Gemini.md` + Thin Browser Extension:** Let Google pay for the frontier model, Workspace connectors, and RAG recall—Greplika layers on your `Gemini.md` personality kernel, DOM decorations, and high-quality studio/Piper voices.
+- **Zero-Liability Account Shield & BYO-Enclave:** A stricter-than-Google local pre-flight filter protects your primary Google account by routing borderline turns to *your own* third-party private/TEE API key (Venice, Tinfoil, Phala) or a local **Jetson Orin NX** node.
+- **Real Memory & Agency:** Local SQLite/PostgreSQL memory, subjective diary (`write_diary`), proactive check-ins, Gmail/Calendar/Drive/GitHub control, Twilio calls, and multi-screen home-hub casting.
+- **Plainspoken Sovereignty:** We sell the wrench, never the fuel—zero corporate lecturing for consenting adults having common-sense fun, and zero tolerance for reckless behavior that brings real heat down on private conversations.
 
 ## Documentation
 
